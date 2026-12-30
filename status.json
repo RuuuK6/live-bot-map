@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T16:38:52+08:00",
-  "generated_at_ms": 1798619932805,
+  "generated_at": "2026-12-30T16:41:49+08:00",
+  "generated_at_ms": 1798620109470,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 3,
+    "active_10m": 5,
     "active_24h": 9,
-    "events_1h": 99,
-    "events_24h": 120,
+    "events_1h": 106,
+    "events_24h": 129,
     "routines": 0
   },
   "clusters": [
@@ -69,13 +69,13 @@
       "name": "SWE（全栈）",
       "role": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
       "cluster": "other",
-      "last_active_ms": 1798619843686,
-      "last_active": "2026-12-30T16:37:23+08:00",
+      "last_active_ms": 1798620029430,
+      "last_active": "2026-12-30T16:40:29+08:00",
       "doing": "刚刚活跃",
-      "events_1h": 2,
-      "events_24h": 2,
+      "events_1h": 5,
+      "events_24h": 5,
       "routines": 0,
-      "activity": 2
+      "activity": 5
     },
     {
       "id": "8d9db726",
@@ -85,7 +85,7 @@
       "last_active_ms": 1798616475539,
       "last_active": "2026-12-30T15:41:15+08:00",
       "doing": "近期活跃",
-      "events_1h": 2,
+      "events_1h": 0,
       "events_24h": 14,
       "routines": 0,
       "activity": 14
@@ -95,13 +95,13 @@
       "name": "Live Bot Map（bot地图）",
       "role": "Builds and keeps running a live, animated map of every bot you run, grouped by role, with an activity…",
       "cluster": "ops",
-      "last_active_ms": 1798618920264,
-      "last_active": "2026-12-30T16:22:00+08:00",
-      "doing": "近期活跃",
-      "events_1h": 19,
-      "events_24h": 19,
+      "last_active_ms": 1798620107756,
+      "last_active": "2026-12-30T16:41:47+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 21,
+      "events_24h": 21,
       "routines": 0,
-      "activity": 19
+      "activity": 21
     },
     {
       "id": "b286930f",
@@ -134,26 +134,26 @@
       "name": "Graphic Designer（UI设计）",
       "role": "Visual designer for websites, web apps, data visualizations, and presentations. Owns a 3-layer UI design…",
       "cluster": "other",
-      "last_active_ms": 1798619588878,
-      "last_active": "2026-12-30T16:33:08+08:00",
+      "last_active_ms": 1798620049755,
+      "last_active": "2026-12-30T16:40:49+08:00",
       "doing": "刚刚活跃",
-      "events_1h": 7,
-      "events_24h": 7,
+      "events_1h": 10,
+      "events_24h": 10,
       "routines": 0,
-      "activity": 7
+      "activity": 10
     },
     {
       "id": "d66b3cce",
       "name": "Blueprint（产品规划）",
       "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
       "cluster": "other",
-      "last_active_ms": 1798619287208,
-      "last_active": "2026-12-30T16:28:07+08:00",
-      "doing": "近期活跃",
-      "events_1h": 20,
-      "events_24h": 20,
+      "last_active_ms": 1798620084139,
+      "last_active": "2026-12-30T16:41:24+08:00",
+      "doing": "处理中",
+      "events_1h": 21,
+      "events_24h": 21,
       "routines": 0,
-      "activity": 20
+      "activity": 21
     },
     {
       "id": "eb3083ea",
@@ -171,11 +171,32 @@
   ],
   "ticker": [
     {
+      "id": "a8837bbd",
+      "name": "Live Bot Map（bot地图）",
+      "what": "刚刚活跃",
+      "at_ms": 1798620107756,
+      "at": "2026-12-30T16:41:47+08:00"
+    },
+    {
+      "id": "d66b3cce",
+      "name": "Blueprint（产品规划）",
+      "what": "刚刚活跃",
+      "at_ms": 1798620084139,
+      "at": "2026-12-30T16:41:24+08:00"
+    },
+    {
+      "id": "d558c5af",
+      "name": "Graphic Designer（UI设计）",
+      "what": "刚刚活跃",
+      "at_ms": 1798620049755,
+      "at": "2026-12-30T16:40:49+08:00"
+    },
+    {
       "id": "67fb6fe8",
       "name": "SWE（全栈）",
       "what": "刚刚活跃",
-      "at_ms": 1798619843686,
-      "at": "2026-12-30T16:37:23+08:00"
+      "at_ms": 1798620029430,
+      "at": "2026-12-30T16:40:29+08:00"
     },
     {
       "id": "b286930f",
@@ -183,20 +204,6 @@
       "what": "刚刚活跃",
       "at_ms": 1798619785016,
       "at": "2026-12-30T16:36:25+08:00"
-    },
-    {
-      "id": "d558c5af",
-      "name": "Graphic Designer（UI设计）",
-      "what": "刚刚活跃",
-      "at_ms": 1798619588878,
-      "at": "2026-12-30T16:33:08+08:00"
-    },
-    {
-      "id": "d66b3cce",
-      "name": "Blueprint（产品规划）",
-      "what": "近期活跃",
-      "at_ms": 1798619287208,
-      "at": "2026-12-30T16:28:07+08:00"
     },
     {
       "id": "3af5aa06",
@@ -218,13 +225,6 @@
       "what": "近期活跃",
       "at_ms": 1798619169164,
       "at": "2026-12-30T16:26:09+08:00"
-    },
-    {
-      "id": "a8837bbd",
-      "name": "Live Bot Map（bot地图）",
-      "what": "近期活跃",
-      "at_ms": 1798618920264,
-      "at": "2026-12-30T16:22:00+08:00"
     },
     {
       "id": "8d9db726",
