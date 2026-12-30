@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T18:39:43+08:00",
-  "generated_at_ms": 1798627183535,
+  "generated_at": "2026-12-30T19:00:38+08:00",
+  "generated_at_ms": 1798628438934,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 10,
     "active_10m": 0,
     "active_24h": 10,
-    "events_1h": 31,
+    "events_1h": 23,
     "events_24h": 113,
     "routines": 0
   },
@@ -72,7 +72,7 @@
       "last_active_ms": 1798625197204,
       "last_active": "2026-12-30T18:06:37+08:00",
       "doing": "近期活跃",
-      "events_1h": 10,
+      "events_1h": 8,
       "events_24h": 10,
       "routines": 0,
       "activity": 10
@@ -111,7 +111,7 @@
       "last_active_ms": 1798625263786,
       "last_active": "2026-12-30T18:07:43+08:00",
       "doing": "近期活跃",
-      "events_1h": 9,
+      "events_1h": 7,
       "events_24h": 9,
       "routines": 0,
       "activity": 9
@@ -150,7 +150,7 @@
       "last_active_ms": 1798624852761,
       "last_active": "2026-12-30T18:00:52+08:00",
       "doing": "近期活跃",
-      "events_1h": 2,
+      "events_1h": 1,
       "events_24h": 2,
       "routines": 0,
       "activity": 2
@@ -163,7 +163,7 @@
       "last_active_ms": 1798624650210,
       "last_active": "2026-12-30T17:57:30+08:00",
       "doing": "近期活跃",
-      "events_1h": 3,
+      "events_1h": 0,
       "events_24h": 26,
       "routines": 0,
       "activity": 26
