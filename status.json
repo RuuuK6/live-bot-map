@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T16:02:53+08:00",
+  "generated_at_ms": 1798617773557,
+  "timezone": "Asia/Shanghai",
+  "timezone_abbr": "UTC+8",
+  "stats": {
+    "bots": 6,
+    "active_10m": 3,
+    "active_24h": 6,
+    "events_1h": 63,
+    "events_24h": 63,
+    "routines": 0
+  },
+  "clusters": [
+    {
+      "id": "core",
+      "name": "私人助理",
+      "color": "#38bdf8",
+      "count": 1
+    },
+    {
+      "id": "projects",
+      "name": "产品与学习项目",
+      "color": "#a78bfa",
+      "count": 1
+    },
+    {
+      "id": "tools",
+      "name": "提示词与效率",
+      "color": "#f59e0b",
+      "count": 1
+    },
+    {
+      "id": "ops",
+      "name": "Bot 视图与监控",
+      "color": "#34d399",
+      "count": 2
+    },
+    {
+      "id": "discovery",
+      "name": "情报与发现",
+      "color": "#fb7185",
+      "count": 1
+    },
+    {
+      "id": "other",
+      "name": "其他 / 未分类",
+      "color": "#94a3b8",
+      "count": 0
+    }
+  ],
+  "bots": [
+    {
+      "id": "3af5aa06",
+      "name": "Office View",
+      "role": "Turns all your Grok Bots into a little office building you can tap through, with floors by job, each bot's…",
+      "cluster": "ops",
+      "last_active_ms": 1798615395175,
+      "last_active": "2026-12-30T15:23:15+08:00",
+      "doing": "近期活跃",
+      "events_1h": 9,
+      "events_24h": 9,
+      "routines": 0,
+      "activity": 9
+    },
+    {
+      "id": "8d9db726",
+      "name": "小管家",
+      "role": "用户的主 bot 和全能私人助手，帮忙处理邮件、日程、资料调研、写作、代码和生活事务。",
+      "cluster": "core",
+      "last_active_ms": 1798616475539,
+      "last_active": "2026-12-30T15:41:15+08:00",
+      "doing": "近期活跃",
+      "events_1h": 14,
+      "events_24h": 14,
+      "routines": 0,
+      "activity": 14
+    },
+    {
+      "id": "a8837bbd",
+      "name": "Live Bot Map",
+      "role": "Builds and keeps running a live, animated map of every bot you run, grouped by role, with an activity…",
+      "cluster": "ops",
+      "last_active_ms": 1798617499341,
+      "last_active": "2026-12-30T15:58:19+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 11,
+      "events_24h": 11,
+      "routines": 0,
+      "activity": 11
+    },
+    {
+      "id": "b286930f",
+      "name": "Marketplace Bot",
+      "role": "Checks the Grok Bot marketplace, the community directory, and X every weekday for new bots, and tells you…",
+      "cluster": "discovery",
+      "last_active_ms": 1798617716079,
+      "last_active": "2026-12-30T16:01:56+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 11,
+      "events_24h": 11,
+      "routines": 0,
+      "activity": 11
+    },
+    {
+      "id": "caf44c68",
+      "name": "英语学习系统负责人",
+      "role": "负责从零到一规划和落地「英语单词与口语学习系统」的项目负责人。统筹产品设计、学习方法设计（间隔重复背词、语境例句、场景化口语对练、发音与表达反馈）、技术方案选型、开发推进和迭代验收。会先帮用户对齐目标定位、核心功能和…",
+      "cluster": "projects",
+      "last_active_ms": 1798616735689,
+      "last_active": "2026-12-30T15:45:35+08:00",
+      "doing": "近期活跃",
+      "events_1h": 13,
+      "events_24h": 13,
+      "routines": 0,
+      "activity": 13
+    },
+    {
+      "id": "eb3083ea",
+      "name": "Promptnator · Prompt Engineer",
+      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
+      "cluster": "tools",
+      "last_active_ms": 1798617704554,
+      "last_active": "2026-12-30T16:01:44+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 5,
+      "events_24h": 5,
+      "routines": 0,
+      "activity": 5
+    }
+  ],
+  "ticker": [
+    {
+      "id": "b286930f",
+      "name": "Marketplace Bot",
+      "what": "刚刚活跃",
+      "at_ms": 1798617716079,
+      "at": "2026-12-30T16:01:56+08:00"
+    },
+    {
+      "id": "eb3083ea",
+      "name": "Promptnator · Prompt Engineer",
+      "what": "刚刚活跃",
+      "at_ms": 1798617704554,
+      "at": "2026-12-30T16:01:44+08:00"
+    },
+    {
+      "id": "a8837bbd",
+      "name": "Live Bot Map",
+      "what": "刚刚活跃",
+      "at_ms": 1798617499341,
+      "at": "2026-12-30T15:58:19+08:00"
+    },
+    {
+      "id": "caf44c68",
+      "name": "英语学习系统负责人",
+      "what": "近期活跃",
+      "at_ms": 1798616735689,
+      "at": "2026-12-30T15:45:35+08:00"
+    },
+    {
+      "id": "8d9db726",
+      "name": "小管家",
+      "what": "近期活跃",
+      "at_ms": 1798616475539,
+      "at": "2026-12-30T15:41:15+08:00"
+    },
+    {
+      "id": "3af5aa06",
+      "name": "Office View",
+      "what": "近期活跃",
+      "at_ms": 1798615395175,
+      "at": "2026-12-30T15:23:15+08:00"
+    }
+  ],
+  "projects": []
+}
