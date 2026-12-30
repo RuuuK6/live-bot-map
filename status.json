@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:35:01+08:00",
-  "generated_at_ms": 1798634101801,
+  "generated_at": "2026-12-30T21:04:36+08:00",
+  "generated_at_ms": 1798635876971,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 0,
-    "active_24h": 8,
-    "events_1h": 0,
-    "events_24h": 99,
+    "active_10m": 1,
+    "active_24h": 9,
+    "events_1h": 3,
+    "events_24h": 105,
     "routines": 0
   },
   "clusters": [
@@ -56,13 +56,13 @@
       "name": "Promptnator · Prompt Engineer",
       "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
       "cluster": "other",
-      "last_active_ms": null,
-      "last_active": null,
-      "doing": "暂无活动",
+      "last_active_ms": 1798629130417,
+      "last_active": "2026-12-30T19:12:10+08:00",
+      "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 0,
+      "events_24h": 3,
       "routines": 0,
-      "activity": 0
+      "activity": 3
     },
     {
       "id": "22a01fd3",
@@ -108,13 +108,13 @@
       "name": "小管家",
       "role": "用户的主 bot 和全能私人助手，帮忙处理邮件、日程、资料调研、写作、代码和生活事务。",
       "cluster": "core",
-      "last_active_ms": 1798616475539,
-      "last_active": "2026-12-30T15:41:15+08:00",
-      "doing": "近期活跃",
-      "events_1h": 0,
-      "events_24h": 14,
+      "last_active_ms": 1798635842444,
+      "last_active": "2026-12-30T21:04:02+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 3,
+      "events_24h": 17,
       "routines": 0,
-      "activity": 14
+      "activity": 17
     },
     {
       "id": "a8837bbd",
@@ -171,6 +171,20 @@
   ],
   "ticker": [
     {
+      "id": "8d9db726",
+      "name": "小管家",
+      "what": "刚刚活跃",
+      "at_ms": 1798635842444,
+      "at": "2026-12-30T21:04:02+08:00"
+    },
+    {
+      "id": "028429d9",
+      "name": "Promptnator · Prompt Engineer",
+      "what": "近期活跃",
+      "at_ms": 1798629130417,
+      "at": "2026-12-30T19:12:10+08:00"
+    },
+    {
       "id": "22a01fd3",
       "name": "Graphic Designer（UI）",
       "what": "近期活跃",
@@ -218,13 +232,6 @@
       "what": "近期活跃",
       "at_ms": 1798619175774,
       "at": "2026-12-30T16:26:15+08:00"
-    },
-    {
-      "id": "8d9db726",
-      "name": "小管家",
-      "what": "近期活跃",
-      "at_ms": 1798616475539,
-      "at": "2026-12-30T15:41:15+08:00"
     }
   ],
   "projects": []
