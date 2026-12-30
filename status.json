@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T19:00:38+08:00",
-  "generated_at_ms": 1798628438934,
+  "generated_at": "2026-12-30T19:36:05+08:00",
+  "generated_at_ms": 1798630565108,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
-    "bots": 10,
+    "bots": 9,
     "active_10m": 0,
-    "active_24h": 10,
-    "events_1h": 23,
-    "events_24h": 113,
+    "active_24h": 8,
+    "events_1h": 0,
+    "events_24h": 99,
     "routines": 0
   },
   "clusters": [
@@ -47,22 +47,22 @@
       "id": "other",
       "name": "其他 / 未分类",
       "color": "#94a3b8",
-      "count": 6
+      "count": 5
     }
   ],
   "bots": [
     {
-      "id": "1181ebee",
+      "id": "028429d9",
       "name": "Promptnator · Prompt Engineer",
       "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
       "cluster": "other",
-      "last_active_ms": 1798625583025,
-      "last_active": "2026-12-30T18:13:03+08:00",
-      "doing": "近期活跃",
-      "events_1h": 5,
-      "events_24h": 5,
+      "last_active_ms": null,
+      "last_active": null,
+      "doing": "暂无活动",
+      "events_1h": 0,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 5
+      "activity": 0
     },
     {
       "id": "22a01fd3",
@@ -72,7 +72,7 @@
       "last_active_ms": 1798625197204,
       "last_active": "2026-12-30T18:06:37+08:00",
       "doing": "近期活跃",
-      "events_1h": 8,
+      "events_1h": 0,
       "events_24h": 10,
       "routines": 0,
       "activity": 10
@@ -98,23 +98,10 @@
       "last_active_ms": 1798624867698,
       "last_active": "2026-12-30T18:01:07+08:00",
       "doing": "近期活跃",
-      "events_1h": 2,
+      "events_1h": 0,
       "events_24h": 2,
       "routines": 0,
       "activity": 2
-    },
-    {
-      "id": "7cea0b81",
-      "name": "Promptnator · Prompt Engineer",
-      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
-      "cluster": "other",
-      "last_active_ms": 1798625263786,
-      "last_active": "2026-12-30T18:07:43+08:00",
-      "doing": "近期活跃",
-      "events_1h": 7,
-      "events_24h": 9,
-      "routines": 0,
-      "activity": 9
     },
     {
       "id": "8d9db726",
@@ -150,7 +137,7 @@
       "last_active_ms": 1798624852761,
       "last_active": "2026-12-30T18:00:52+08:00",
       "doing": "近期活跃",
-      "events_1h": 1,
+      "events_1h": 0,
       "events_24h": 2,
       "routines": 0,
       "activity": 2
@@ -183,20 +170,6 @@
     }
   ],
   "ticker": [
-    {
-      "id": "1181ebee",
-      "name": "Promptnator · Prompt Engineer",
-      "what": "近期活跃",
-      "at_ms": 1798625583025,
-      "at": "2026-12-30T18:13:03+08:00"
-    },
-    {
-      "id": "7cea0b81",
-      "name": "Promptnator · Prompt Engineer",
-      "what": "近期活跃",
-      "at_ms": 1798625263786,
-      "at": "2026-12-30T18:07:43+08:00"
-    },
     {
       "id": "22a01fd3",
       "name": "Graphic Designer（UI）",
