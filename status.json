@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T18:07:14+08:00",
-  "generated_at_ms": 1798625234438,
+  "generated_at": "2026-12-30T18:39:43+08:00",
+  "generated_at_ms": 1798627183535,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 10,
-    "active_10m": 6,
+    "active_10m": 0,
     "active_24h": 10,
-    "events_1h": 27,
-    "events_24h": 109,
+    "events_1h": 31,
+    "events_24h": 113,
     "routines": 0
   },
   "clusters": [
@@ -52,13 +52,26 @@
   ],
   "bots": [
     {
+      "id": "1181ebee",
+      "name": "Promptnator · Prompt Engineer",
+      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
+      "cluster": "other",
+      "last_active_ms": 1798625583025,
+      "last_active": "2026-12-30T18:13:03+08:00",
+      "doing": "近期活跃",
+      "events_1h": 5,
+      "events_24h": 5,
+      "routines": 0,
+      "activity": 5
+    },
+    {
       "id": "22a01fd3",
       "name": "Graphic Designer（UI）",
       "role": "Visual designer for websites, web apps, data visualizations, and presentations. Owns a 3-layer UI design…",
       "cluster": "other",
       "last_active_ms": 1798625197204,
       "last_active": "2026-12-30T18:06:37+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 10,
       "events_24h": 10,
       "routines": 0,
@@ -79,12 +92,12 @@
     },
     {
       "id": "57347017",
-      "name": "Blueprint",
+      "name": "Blueprint（产品规划）",
       "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
       "cluster": "other",
       "last_active_ms": 1798624867698,
       "last_active": "2026-12-30T18:01:07+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 2,
       "events_24h": 2,
       "routines": 0,
@@ -95,13 +108,13 @@
       "name": "Promptnator · Prompt Engineer",
       "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
       "cluster": "other",
-      "last_active_ms": 1798625170738,
-      "last_active": "2026-12-30T18:06:10+08:00",
-      "doing": "刚刚活跃",
-      "events_1h": 8,
-      "events_24h": 8,
+      "last_active_ms": 1798625263786,
+      "last_active": "2026-12-30T18:07:43+08:00",
+      "doing": "近期活跃",
+      "events_1h": 9,
+      "events_24h": 9,
       "routines": 0,
-      "activity": 8
+      "activity": 9
     },
     {
       "id": "8d9db726",
@@ -131,12 +144,12 @@
     },
     {
       "id": "b1eb1189",
-      "name": "SWE",
+      "name": "SWE（全栈）",
       "role": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
       "cluster": "other",
       "last_active_ms": 1798624852761,
       "last_active": "2026-12-30T18:00:52+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 2,
       "events_24h": 2,
       "routines": 0,
@@ -149,7 +162,7 @@
       "cluster": "discovery",
       "last_active_ms": 1798624650210,
       "last_active": "2026-12-30T17:57:30+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 3,
       "events_24h": 26,
       "routines": 0,
@@ -167,61 +180,48 @@
       "events_24h": 5,
       "routines": 0,
       "activity": 5
-    },
-    {
-      "id": "d03cfdf7",
-      "name": "Promptnator · Prompt Engineer",
-      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
-      "cluster": "other",
-      "last_active_ms": 1798624787387,
-      "last_active": "2026-12-30T17:59:47+08:00",
-      "doing": "刚刚活跃",
-      "events_1h": 2,
-      "events_24h": 2,
-      "routines": 0,
-      "activity": 2
     }
   ],
   "ticker": [
     {
-      "id": "22a01fd3",
-      "name": "Graphic Designer（UI）",
-      "what": "刚刚活跃",
-      "at_ms": 1798625197204,
-      "at": "2026-12-30T18:06:37+08:00"
+      "id": "1181ebee",
+      "name": "Promptnator · Prompt Engineer",
+      "what": "近期活跃",
+      "at_ms": 1798625583025,
+      "at": "2026-12-30T18:13:03+08:00"
     },
     {
       "id": "7cea0b81",
       "name": "Promptnator · Prompt Engineer",
-      "what": "刚刚活跃",
-      "at_ms": 1798625170738,
-      "at": "2026-12-30T18:06:10+08:00"
+      "what": "近期活跃",
+      "at_ms": 1798625263786,
+      "at": "2026-12-30T18:07:43+08:00"
+    },
+    {
+      "id": "22a01fd3",
+      "name": "Graphic Designer（UI）",
+      "what": "近期活跃",
+      "at_ms": 1798625197204,
+      "at": "2026-12-30T18:06:37+08:00"
     },
     {
       "id": "57347017",
-      "name": "Blueprint",
-      "what": "刚刚活跃",
+      "name": "Blueprint（产品规划）",
+      "what": "近期活跃",
       "at_ms": 1798624867698,
       "at": "2026-12-30T18:01:07+08:00"
     },
     {
       "id": "b1eb1189",
-      "name": "SWE",
-      "what": "刚刚活跃",
+      "name": "SWE（全栈）",
+      "what": "近期活跃",
       "at_ms": 1798624852761,
       "at": "2026-12-30T18:00:52+08:00"
     },
     {
-      "id": "d03cfdf7",
-      "name": "Promptnator · Prompt Engineer",
-      "what": "刚刚活跃",
-      "at_ms": 1798624787387,
-      "at": "2026-12-30T17:59:47+08:00"
-    },
-    {
       "id": "b286930f",
       "name": "Marketplace Bot（招人）",
-      "what": "刚刚活跃",
+      "what": "近期活跃",
       "at_ms": 1798624650210,
       "at": "2026-12-30T17:57:30+08:00"
     },
