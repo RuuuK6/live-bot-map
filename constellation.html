@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bot 星图</title>
+<style>
+  :root { --bg:#070b16; --panel:rgba(15,23,42,.85); --line:rgba(148,163,184,.18); --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:radial-gradient(ellipse at 50% 40%, #0f1a33 0%, #070b16 70%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; overflow:hidden; }
+  header { position:fixed; top:0; left:0; right:0; z-index:3; display:flex; align-items:center; gap:10px; padding:14px 16px; }
+  h1 { font-size:18px; margin:0; }
+  .live { font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid rgba(52,211,153,.5); color:#6ee7b7; }
+  .live.stale { border-color:rgba(251,191,36,.6); color:#fcd34d; }
+  .nav { margin-left:auto; display:flex; gap:8px; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+  canvas { position:fixed; inset:0; width:100vw; height:100vh; }
+  #empty { position:fixed; right:16px; bottom:16px; left:auto; transform:none; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 18px; color:var(--muted); font-size:14px; text-align:center; display:none; max-width:90vw; }
+  #empty b { display:block; color:var(--text); font-size:15px; margin-bottom:4px; }
+  #legend { position:fixed; left:16px; bottom:20px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bot 星图</h1>
+  <span class="live" id="live">连接中</span>
+  <span class="nav"><a href="index.html">地图</a><a href="list.html">卡片列表</a></span>
+</header>
+<canvas id="c"></canvas>
+<div id="empty"><b>No bots linked yet</b>暂无已批准公开的项目节点</div>
+<div id="legend">● Bot　◆ 项目（仅展示已批准公开的项目）</div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const M = window.BotMap;
+  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  let feed = null, sig = null, W = 0, H = 0, dpr = 1;
+  function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; }
+  addEventListener("resize", resize); resize();
+
+  function positions() {
+    const cx = W / 2, cy = H / 2 + 10;
+    const R = Math.min(W, H) * 0.32;
+    const bots = {};
+    const sorted = feed.bots.slice().sort((a, b) => a.cluster < b.cluster ? -1 : a.cluster > b.cluster ? 1 : (a.id < b.id ? -1 : 1));
+    sorted.forEach((b, i) => {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / sorted.length;
+      bots[b.id] = { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, b };
+    });
+    const projects = {};
+    feed.projects.forEach((p, i) => {
+      const linked = p.bots.map(id => bots[id]).filter(Boolean);
+      if (linked.length) {
+        projects[p.id] = { x: linked.reduce((s, n) => s + n.x, 0) / linked.length * .6 + cx * .4, y: linked.reduce((s, n) => s + n.y, 0) / linked.length * .6 + cy * .4, p };
+      } else {
+        const a = i * 2 * Math.PI / Math.max(1, feed.projects.length);
+        projects[p.id] = { x: cx + Math.cos(a) * R * .35, y: cy + Math.sin(a) * R * .35, p };
+      }
+    });
+    return { bots, projects };
+  }
+
+  function draw(t) {
+    requestAnimationFrame(draw);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (!feed) return;
+    const cm = M.clusterMap(feed);
+    const pos = positions();
+    const now = Date.now();
+    feed.projects.forEach(p => {
+      const pn = pos.projects[p.id];
+      p.bots.forEach(id => {
+        const bn = pos.bots[id]; if (!bn) return;
+        ctx.strokeStyle = "rgba(226,232,240,.35)"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(pn.x, pn.y); ctx.lineTo(bn.x, bn.y); ctx.stroke();
+      });
+    });
+    Object.values(pos.bots).forEach(n => {
+      const c = cm[n.b.cluster] || { color: "#94a3b8" };
+      const st = M.state(n.b, now);
+      const r = 8 + Math.min(8, Math.sqrt(n.b.activity) * 1.6);
+      ctx.globalAlpha = st === "idle" ? .5 : 1;
+      if (st !== "idle") { const g = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, r * 3); g.addColorStop(0, c.color + "88"); g.addColorStop(1, c.color + "00"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, r * 3, 0, 6.2832); ctx.fill(); }
+      if (st === "live") { const p = (t % 1600) / 1600; ctx.strokeStyle = c.color; ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(n.x, n.y, r + p * 18, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1; }
+      ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "13px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(n.b.name, n.x, n.y + r + 18);
+      ctx.globalAlpha = 1;
+    });
+    feed.projects.forEach(p => {
+      const n = pos.projects[p.id];
+      ctx.save(); ctx.translate(n.x, n.y); ctx.rotate(Math.PI / 4 + t / 6000);
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(-9, -9, 18, 18); ctx.restore();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "600 13px -apple-system, 'PingFang SC', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(p.name, n.x, n.y - 18);
+      if (!p.bots.length) { ctx.fillStyle = "#94a3b8"; ctx.font = "12px sans-serif"; ctx.fillText("No bots linked yet", n.x, n.y + 28); }
+    });
+  }
+
+  function live(err) {
+    const el = document.getElementById("live");
+    el.classList.remove("stale");
+    if (err) { el.textContent = feed ? "连接中断" : "加载失败"; return; }
+    if (!feed) return;
+    if (Date.now() - feed.generated_at_ms > 45 * 60_000) { el.classList.add("stale"); el.textContent = "数据较旧 · " + M.ago(feed.generated_at_ms); }
+    else el.textContent = "LIVE · 更新于 " + M.ago(feed.generated_at_ms);
+  }
+
+  async function refresh() {
+    try {
+      const f = await M.loadFeed();
+      const s = M.signature(f);
+      if (s !== sig) {
+        feed = f; sig = s;
+        document.getElementById("empty").style.display = feed.projects.length ? "none" : "block";
+      }
+      live(false);
+    } catch (e) { live(true); }
+  }
+  requestAnimationFrame(draw);
+  refresh();
+  setInterval(refresh, 60_000);
+  setInterval(() => live(false), 15_000);
+})();
+</script>
+</body>
+</html>

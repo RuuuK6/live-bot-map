@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>实时 Bot 地图</title>
+<style>
+  :root { --bg:#070b16; --panel:rgba(15,23,42,.82); --line:rgba(148,163,184,.18); --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  body { background:radial-gradient(ellipse at 50% 40%, #0f1a33 0%, #070b16 70%); }
+  header { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:12px 16px; background:linear-gradient(180deg, rgba(7,11,22,.95), rgba(7,11,22,.6) 80%, transparent); }
+  h1 { font-size:18px; margin:0; font-weight:700; letter-spacing:.5px; display:flex; align-items:center; gap:8px; }
+  .live { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid rgba(52,211,153,.5); color:#6ee7b7; background:rgba(16,185,129,.12); }
+  .live i { width:8px; height:8px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; animation:blink 1.4s infinite; }
+  .live.stale { border-color:rgba(251,191,36,.6); color:#fcd34d; background:rgba(251,191,36,.1); }
+  .live.stale i { background:#fbbf24; box-shadow:0 0 8px #fbbf24; animation:none; }
+  .live.err { border-color:rgba(248,113,113,.6); color:#fca5a5; background:rgba(248,113,113,.1); }
+  .live.err i { background:#f87171; box-shadow:none; animation:none; }
+  @keyframes blink { 50% { opacity:.35; } }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 10px; font-size:12px; color:var(--muted); }
+  .stat b { color:var(--text); font-size:14px; margin-right:3px; }
+  .controls { display:flex; gap:8px; align-items:center; margin-left:auto; flex-wrap:wrap; }
+  input[type=search] { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:7px 12px; font-size:14px; width:200px; outline:none; }
+  input[type=search]:focus { border-color:var(--accent); }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+  .nav a:hover { color:var(--text); }
+  .chips { position:fixed; top:64px; left:0; right:0; z-index:4; display:flex; gap:8px; padding:6px 16px; overflow-x:auto; scrollbar-width:none; }
+  .chip { white-space:nowrap; cursor:pointer; font-size:12px; color:var(--text); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 11px; display:inline-flex; align-items:center; gap:6px; }
+  .chip .dot { width:8px; height:8px; border-radius:50%; }
+  .chip.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  canvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; cursor:grab; }
+  #tip { position:fixed; z-index:6; pointer-events:none; min-width:220px; max-width:300px; background:rgba(10,16,32,.96); border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow:0 10px 40px rgba(0,0,0,.5); display:none; font-size:13px; }
+  #tip h3 { margin:0 0 2px; font-size:15px; }
+  #tip .role { color:var(--muted); margin:4px 0 8px; line-height:1.45; }
+  #tip .row { display:flex; justify-content:space-between; gap:12px; padding:2px 0; }
+  #tip .row span:first-child { color:var(--muted); }
+  #tip .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; margin-bottom:6px; }
+  #panel { position:fixed; right:16px; bottom:64px; z-index:6; width:300px; max-width:calc(100vw - 32px); background:rgba(10,16,32,.96); border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:none; font-size:13px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  #panel .close { position:absolute; top:8px; right:10px; background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer; }
+  #ticker { position:fixed; left:0; right:0; bottom:0; z-index:5; height:40px; display:flex; align-items:center; background:rgba(7,11,22,.9); border-top:1px solid var(--line); overflow:hidden; }
+  #ticker .label { flex:none; padding:0 12px; font-size:12px; color:var(--accent); font-weight:600; border-right:1px solid var(--line); height:100%; display:flex; align-items:center; }
+  #ticker .wrap { flex:1; overflow:hidden; height:100%; display:flex; align-items:center; }
+  #ticker .track { display:flex; gap:36px; white-space:nowrap; padding-left:24px; animation:scroll 40s linear infinite; font-size:13px; }
+  #ticker:hover .track { animation-play-state:paused; }
+  #ticker .item { color:var(--muted); }
+  #ticker .item b { color:var(--text); font-weight:600; }
+  @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  #msg { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--muted); z-index:3; }
+  @media (max-width:720px) {
+    h1 { font-size:16px; }
+    .controls { margin-left:0; width:100%; }
+    input[type=search] { flex:1; width:auto; }
+    .chips { top:184px; }
+    .stats .stat.hide-sm { display:none; }
+    #panel { right:8px; left:8px; width:auto; bottom:52px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>实时 Bot 地图 <span class="live" id="live"><i></i><span id="liveText">连接中</span></span></h1>
+  <div class="stats" id="stats"></div>
+  <div class="controls">
+    <input type="search" id="search" placeholder="搜索 Bot 名称或角色…" autocomplete="off">
+    <span class="nav"><a href="list.html">卡片列表</a> <a href="constellation.html">星图</a></span>
+  </div>
+</header>
+<div class="chips" id="chips"></div>
+<canvas id="map"></canvas>
+<div id="msg">正在加载…</div>
+<div id="tip"></div>
+<div id="panel"><button class="close" id="panelClose" aria-label="关闭">×</button><div id="panelBody"></div></div>
+<div id="ticker"><div class="label">动态</div><div class="wrap"><div class="track" id="track"><span class="item">暂无动态</span></div></div></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const M = window.BotMap;
+  const canvas = document.getElementById("map");
+  const ctx = canvas.getContext("2d");
+  const tip = document.getElementById("tip");
+  const panel = document.getElementById("panel");
+  let feed = null, sig = null, layout = null;
+  let view = { x: 0, y: 0, k: 1 }, target = null;
+  let hover = null, selected = null, activeCluster = null, query = "";
+  let W = 0, H = 0, dpr = 1;
+  const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .2, p: Math.random() * 6.28 }));
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+  }
+  window.addEventListener("resize", () => { resize(); fitView(true); });
+
+  // Fixed layout: hubs on an ellipse, bots at fixed angles around their hub.
+  function computeLayout(f) {
+    const clusters = f.clusters.filter(c => f.bots.some(b => b.cluster === c.id) || c.id !== "other" || c.count > 0);
+    const n = clusters.length;
+    const R = n <= 1 ? 0 : 380;
+    const hubs = {};
+    clusters.forEach((c, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      hubs[c.id] = { x: Math.cos(a) * R * 1.25, y: Math.sin(a) * R * 0.85, c };
+    });
+    const nodes = [];
+    clusters.forEach(c => {
+      const members = f.bots.filter(b => b.cluster === c.id).sort((a, b) => a.id < b.id ? -1 : 1);
+      const hub = hubs[c.id];
+      const ring = members.length <= 1 ? 0 : 150 + Math.max(0, members.length - 4) * 18;
+      members.forEach((b, j) => {
+        const a = -Math.PI / 2 + (j * 2 * Math.PI) / Math.max(1, members.length) + 0;
+        nodes.push({ b, hub, x: hub.x + Math.cos(a) * ring, y: hub.y + Math.sin(a) * ring });
+      });
+    });
+    return { clusters, hubs, nodes };
+  }
+
+  function bounds() {
+    const pts = [];
+    Object.values(layout.hubs).forEach(h => pts.push([h.x, h.y]));
+    layout.nodes.forEach(n => pts.push([n.x, n.y]));
+    if (!pts.length) return { x0: -100, y0: -100, x1: 100, y1: 100 };
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    return { x0: Math.min(...xs) - 120, y0: Math.min(...ys) - 120, x1: Math.max(...xs) + 120, y1: Math.max(...ys) + 120 };
+  }
+
+  function fitView(immediate) {
+    if (!layout) return;
+    const b = bounds();
+    const topPad = W < 720 ? 230 : 120, botPad = 70;
+    const k = Math.min((W - 40) / (b.x1 - b.x0), (H - topPad - botPad) / (b.y1 - b.y0), 1.6);
+    const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    setTarget({ k, x: W / 2 - cx * k, y: topPad + (H - topPad - botPad) / 2 - cy * k }, immediate);
+  }
+
+  function setTarget(t, immediate) {
+    if (immediate) { view = { ...t }; target = null; } else target = t;
+  }
+
+  function zoomTo(points, k) {
+    const xs = points.map(p => p.x), ys = points.map(p => p.y);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    setTarget({ k, x: W / 2 - cx * k, y: H / 2 - cy * k + 20 });
+  }
+
+  // Labels are drawn in screen space so they stay readable when zoomed out (phones).
+  function label(text, wx, wy, size, weight, color, alpha) {
+    const sx = wx * view.k + view.x, sy = wy * view.k + view.y;
+    const px = Math.max(size * Math.min(view.k, 1.4), W < 720 ? 11 : 10);
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = alpha;
+    ctx.font = weight + " " + px.toFixed(1) + "px -apple-system, 'PingFang SC', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,11,22,.85)";
+    ctx.strokeText(text, sx, sy);
+    ctx.fillStyle = color; ctx.fillText(text, sx, sy);
+    ctx.restore();
+  }
+
+  function membersOf(cid) { return feed ? feed.bots.filter(b => b.cluster === cid).length : 0; }
+  function nodeRadius(b) {
+    return 9 + Math.min(12, Math.sqrt(b.activity) * 2.2);
+  }
+
+  function matches(b) {
+    if (activeCluster && b.cluster !== activeCluster) return false;
+    if (!query) return true;
+    const q = query.toLowerCase();
+    return b.name.toLowerCase().includes(q) || b.role.toLowerCase().includes(q) || b.id.includes(q);
+  }
+
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (target) {
+      view.x += (target.x - view.x) * .12; view.y += (target.y - view.y) * .12; view.k += (target.k - view.k) * .12;
+      if (Math.abs(target.x - view.x) < .3 && Math.abs(target.y - view.y) < .3 && Math.abs(target.k - view.k) < .002) { view = { ...target }; target = null; }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      const a = .25 + .35 * (0.5 + 0.5 * Math.sin(t / 1400 + s.p));
+      ctx.fillStyle = "rgba(148,163,184," + a + ")";
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.2832); ctx.fill();
+    });
+    if (!layout) return;
+    const now = Date.now();
+    ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y);
+
+    // links hub -> bot
+    layout.nodes.forEach(n => {
+      const on = matches(n.b);
+      ctx.strokeStyle = n.hub.c.color + (on ? "55" : "14");
+      ctx.lineWidth = 1.2 / view.k * Math.min(view.k, 1.5);
+      ctx.beginPath(); ctx.moveTo(n.hub.x, n.hub.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+      if (on && M.state(n.b, now) === "live") {
+        const p = ((t / 1800) + (n.b.id.charCodeAt(0) % 7) / 7) % 1;
+        ctx.fillStyle = n.hub.c.color;
+        ctx.beginPath(); ctx.arc(n.hub.x + (n.x - n.hub.x) * p, n.hub.y + (n.y - n.hub.y) * p, 2.2, 0, 6.2832); ctx.fill();
+      }
+    });
+
+    // hubs
+    layout.clusters.forEach(c => {
+      const h = layout.hubs[c.id];
+      const dim = activeCluster && activeCluster !== c.id;
+      ctx.globalAlpha = dim ? .3 : 1;
+      const g = ctx.createRadialGradient(h.x, h.y, 4, h.x, h.y, 46);
+      g.addColorStop(0, c.color + "66"); g.addColorStop(1, c.color + "00");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h.x, h.y, 46, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = c.color + "aa"; ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 5]); ctx.lineDashOffset = -t / 120;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 30, 0, 6.2832); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(h.x, h.y, 7, 0, 6.2832); ctx.fill();
+      const count = feed.bots.filter(b => b.cluster === c.id).length;
+      label(c.name + " · " + count, h.x, h.y - (membersOf(c.id) > 1 ? 62 : 42), 15, "600", "#e2e8f0", ctx.globalAlpha);
+      ctx.globalAlpha = 1;
+    });
+
+    // bots
+    layout.nodes.forEach(n => {
+      const b = n.b, st = M.state(b, now), on = matches(b);
+      const r = nodeRadius(b);
+      const col = n.hub.c.color;
+      ctx.globalAlpha = on ? (st === "idle" ? .45 : 1) : .12;
+      if (st === "recent" || st === "live") {
+        const g = ctx.createRadialGradient(n.x, n.y, r * .4, n.x, n.y, r * 3);
+        g.addColorStop(0, col + (st === "live" ? "aa" : "66")); g.addColorStop(1, col + "00");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, r * 3, 0, 6.2832); ctx.fill();
+      }
+      if (st === "live") {
+        const p = (t % 1600) / 1600;
+        ctx.strokeStyle = col; ctx.globalAlpha = (on ? 1 : .12) * (1 - p);
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.x, n.y, r + p * 22, 0, 6.2832); ctx.stroke();
+        ctx.globalAlpha = on ? 1 : .12;
+      }
+      ctx.fillStyle = st === "idle" ? "#334155" : col;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = st === "idle" ? "#64748b" : "#f8fafc"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.2832); ctx.stroke();
+      if (selected && selected.id === b.id) {
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(n.x, n.y, r + 6, 0, 6.2832); ctx.stroke();
+      }
+      const above = n.y < n.hub.y - 5;
+      label(b.name, n.x, above ? n.y - r - 8 : n.y + r + 17, 13, "500", "#e2e8f0", ctx.globalAlpha);
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function toWorld(px, py) { return { x: (px - view.x) / view.k, y: (py - view.y) / view.k }; }
+
+  function hit(px, py) {
+    if (!layout) return null;
+    const w = toWorld(px, py);
+    let best = null, bd = Infinity;
+    layout.nodes.forEach(n => {
+      const d = Math.hypot(n.x - w.x, n.y - w.y);
+      if (d < nodeRadius(n.b) + 10 / view.k && d < bd) { best = n; bd = d; }
+    });
+    return best;
+  }
+
+  function detailHtml(b) {
+    const c = M.clusterMap(feed)[b.cluster] || { name: "", color: "#94a3b8" };
+    const now = Date.now();
+    return '<span class="tag" style="background:' + c.color + '26;color:' + c.color + '">' + M.esc(c.name) + '</span>' +
+      '<h3>' + M.esc(b.name) + '</h3>' +
+      '<div class="role">' + M.esc(b.role || "暂无角色描述") + '</div>' +
+      '<div class="row"><span>最近活跃</span><span>' + M.esc(M.fmtTime(b.last_active_ms)) + (b.last_active_ms ? " · " + M.ago(b.last_active_ms, now) : "") + '</span></div>' +
+      '<div class="row"><span>当前状态</span><span>' + M.esc(b.doing) + '</span></div>' +
+      '<div class="row"><span>24 小时动态</span><span>' + b.events_24h + '</span></div>' +
+      '<div class="row"><span>1 小时动态</span><span>' + b.events_1h + '</span></div>' +
+      '<div class="row"><span>定时任务</span><span>' + b.routines + '</span></div>' +
+      '<div class="row"><span>时间均为</span><span>北京时间 (UTC+8)</span></div>';
+  }
+
+  function showTip(n, px, py) {
+    tip.innerHTML = detailHtml(n.b);
+    tip.style.display = "block";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = px + 16, y = py + 16;
+    if (x + tw > W - 8) x = px - tw - 16;
+    if (y + th > H - 48) y = py - th - 16;
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+  }
+
+  function showPanel(b) {
+    selected = b;
+    document.getElementById("panelBody").innerHTML = detailHtml(b);
+    panel.style.display = "block";
+  }
+  document.getElementById("panelClose").onclick = () => { panel.style.display = "none"; selected = null; };
+
+  let down = null, moved = false, pointers = new Map(), pinch = null;
+  canvas.addEventListener("pointerdown", e => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) { down = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; }
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch) {
+        const k = Math.max(.3, Math.min(4, view.k * d / pinch.d));
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        view.x = mx - (mx - view.x) * k / view.k; view.y = my - (my - view.y) * k / view.k; view.k = k;
+      }
+      pinch = { d }; moved = true; return;
+    }
+    if (down) {
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (Math.hypot(dx, dy) > 4) moved = true;
+      if (moved) { target = null; view.x = down.vx + dx; view.y = down.vy + dy; tip.style.display = "none"; }
+      return;
+    }
+    const n = hit(e.clientX, e.clientY);
+    hover = n;
+    canvas.style.cursor = n ? "pointer" : "grab";
+    if (n && e.pointerType !== "touch") showTip(n, e.clientX, e.clientY); else tip.style.display = "none";
+  });
+  function up(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (down && !moved) {
+      const n = hit(e.clientX, e.clientY);
+      if (n) { showPanel(n.b); if (e.pointerType === "touch") tip.style.display = "none"; }
+      else { panel.style.display = "none"; selected = null; tip.style.display = "none"; }
+    }
+    down = null;
+  }
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", e => { pointers.delete(e.pointerId); down = null; });
+  canvas.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault(); target = null;
+    const k = Math.max(.3, Math.min(4, view.k * Math.exp(-e.deltaY * .0015)));
+    view.x = e.clientX - (e.clientX - view.x) * k / view.k; view.y = e.clientY - (e.clientY - view.y) * k / view.k; view.k = k;
+  }, { passive: false });
+
+  function renderChips() {
+    const el = document.getElementById("chips");
+    const chips = [{ id: null, name: "全部", color: "#e2e8f0" }].concat(feed.clusters.filter(c => c.id !== "other" || feed.bots.some(b => b.cluster === "other")));
+    el.innerHTML = chips.map(c => '<button class="chip' + (activeCluster === c.id ? " active" : "") + '" data-id="' + (c.id || "") + '"><span class="dot" style="background:' + c.color + '"></span>' + M.esc(c.name) + '</button>').join("");
+    el.querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
+      activeCluster = btn.dataset.id || null;
+      renderChips();
+      if (!activeCluster) { fitView(); return; }
+      const pts = layout.nodes.filter(n => n.b.cluster === activeCluster);
+      const hub = layout.hubs[activeCluster];
+      if (hub) zoomTo(pts.concat([hub]), Math.min(2.2, Math.max(1.2, view.k)));
+    });
+  }
+
+  function renderStats() {
+    const s = feed.stats || {};
+    const items = [
+      ["Bot", feed.bots.length, ""],
+      ["10 分钟内活跃", feed.bots.filter(b => M.state(b) === "live").length, ""],
+      ["24 小时内活跃", feed.bots.filter(b => M.state(b) === "recent" || M.state(b) === "live").length, ""],
+      ["24 小时动态", s.events_24h || 0, "hide-sm"],
+      ["定时任务", s.routines || 0, "hide-sm"],
+    ];
+    document.getElementById("stats").innerHTML = items.map(i => '<span class="stat ' + i[2] + '"><b>' + i[1] + '</b>' + i[0] + '</span>').join("");
+  }
+
+  function renderTicker() {
+    const tr = document.getElementById("track");
+    if (!feed.ticker.length) { tr.innerHTML = '<span class="item">暂无动态</span>'; return; }
+    const html = feed.ticker.map(t => '<span class="item"><b>' + M.esc(t.name) + '</b> · ' + M.esc(t.what) + ' · ' + M.esc(M.fmtTime(t.at_ms)) + '</span>').join("");
+    tr.innerHTML = html + html;
+    tr.style.animationDuration = Math.max(20, feed.ticker.length * 7) + "s";
+  }
+
+  function updateLive(err) {
+    const el = document.getElementById("live"), tx = document.getElementById("liveText");
+    el.classList.remove("stale", "err");
+    if (err) { el.classList.add("err"); tx.textContent = feed ? "连接中断" : "加载失败"; return; }
+    if (!feed) return;
+    const age = Date.now() - feed.generated_at_ms;
+    if (age > 45 * 60_000) { el.classList.add("stale"); tx.textContent = "数据较旧 · " + M.ago(feed.generated_at_ms); }
+    else tx.textContent = "LIVE · 更新于 " + M.ago(feed.generated_at_ms);
+  }
+
+  function applySearch() {
+    query = document.getElementById("search").value.trim();
+    if (!query || !layout) return;
+    const pts = layout.nodes.filter(n => matches(n.b));
+    if (pts.length === 1) { zoomTo(pts, 2.2); showPanel(pts[0].b); }
+    else if (pts.length > 1) zoomTo(pts, Math.min(1.8, Math.max(1, view.k)));
+  }
+  document.getElementById("search").addEventListener("input", applySearch);
+  document.getElementById("search").addEventListener("keydown", e => { if (e.key === "Enter") applySearch(); if (e.key === "Escape") { e.target.value = ""; query = ""; fitView(); } });
+
+  async function refresh(first) {
+    try {
+      const f = await M.loadFeed();
+      const s = M.signature(f);
+      document.getElementById("msg").style.display = "none";
+      if (s !== sig) {
+        const prevIds = feed ? feed.clusters.map(c => c.id).join() : "";
+        feed = f; sig = s;
+        layout = computeLayout(feed);
+        if (first || prevIds !== feed.clusters.map(c => c.id).join()) fitView(first);
+        renderChips(); renderStats(); renderTicker();
+        if (selected) { const nb = feed.bots.find(b => b.id === selected.id); if (nb) showPanel(nb); }
+      }
+      updateLive(false);
+    } catch (e) {
+      if (!feed) document.getElementById("msg").textContent = "暂时无法加载数据，稍后自动重试";
+      updateLive(true);
+    }
+  }
+
+  resize();
+  requestAnimationFrame(draw);
+  refresh(true);
+  setInterval(() => refresh(false), 60_000);
+  setInterval(() => { updateLive(false); if (feed) renderStats(); }, 15_000);
+})();
+</script>
+</body>
+</html>

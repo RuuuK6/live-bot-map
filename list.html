@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bot 卡片列表</title>
+<style>
+  :root { --bg:#070b16; --panel:rgba(15,23,42,.85); --line:rgba(148,163,184,.18); --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 0%, #0f1a33 0%, #070b16 70%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+  header { position:sticky; top:0; z-index:3; padding:14px 16px 8px; background:rgba(7,11,22,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  .live { font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid rgba(52,211,153,.5); color:#6ee7b7; }
+  .live.stale { border-color:rgba(251,191,36,.6); color:#fcd34d; }
+  .live.err { border-color:rgba(248,113,113,.6); color:#fca5a5; }
+  .nav { margin-left:auto; display:flex; gap:8px; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; }
+  .bar { display:flex; gap:8px; margin-top:10px; align-items:center; }
+  input[type=search] { flex:1; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px 12px; font-size:15px; outline:none; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 0 4px; scrollbar-width:none; }
+  .chip { white-space:nowrap; cursor:pointer; font-size:12px; color:var(--text); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 11px; display:inline-flex; align-items:center; gap:6px; }
+  .chip .dot { width:8px; height:8px; border-radius:50%; }
+  .chip.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  main { padding:12px 16px 40px; max-width:1100px; margin:0 auto; }
+  h2 { font-size:14px; color:var(--muted); font-weight:600; margin:18px 0 10px; display:flex; align-items:center; gap:8px; }
+  h2 .dot { width:10px; height:10px; border-radius:50%; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); }
+  .card .head { display:flex; align-items:center; gap:10px; }
+  .avatar { width:34px; height:34px; border-radius:50%; background:var(--c); display:flex; align-items:center; justify-content:center; font-weight:700; color:#0b1020; flex:none; position:relative; }
+  .card.live .avatar::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--c); animation:pulse 1.6s infinite; }
+  .card.recent .avatar { box-shadow:0 0 16px var(--c); }
+  .card.idle { opacity:.7; }
+  @keyframes pulse { from { transform:scale(.8); opacity:.9; } to { transform:scale(1.5); opacity:0; } }
+  .name { font-weight:600; font-size:15px; }
+  .doing { font-size:12px; color:var(--muted); }
+  .role { color:var(--muted); font-size:13px; line-height:1.5; margin:10px 0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .meta { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:12px; }
+  .meta span { color:var(--muted); }
+  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Bot 卡片列表</h1>
+    <span class="live" id="live">连接中</span>
+    <span class="nav"><a href="index.html">地图</a><a href="constellation.html">星图</a></span>
+  </div>
+  <div class="bar"><input type="search" id="search" placeholder="搜索 Bot 名称或角色…" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="main"><div class="empty">正在加载…</div></main>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const M = window.BotMap;
+  let feed = null, sig = null, active = null, query = "";
+  const params = new URLSearchParams(location.search);
+  if (params.get("cluster")) active = params.get("cluster");
+
+  function renderChips() {
+    const el = document.getElementById("chips");
+    const chips = [{ id: null, name: "全部", color: "#e2e8f0" }].concat(feed.clusters.filter(c => c.id !== "other" || feed.bots.some(b => b.cluster === "other")));
+    el.innerHTML = chips.map(c => '<button class="chip' + (active === c.id ? " active" : "") + '" data-id="' + (c.id || "") + '"><span class="dot" style="background:' + c.color + '"></span>' + M.esc(c.name) + ' · ' + (c.id ? feed.bots.filter(b => b.cluster === c.id).length : feed.bots.length) + '</button>').join("");
+    el.querySelectorAll(".chip").forEach(b => b.onclick = () => { active = b.dataset.id || null; renderChips(); render(); });
+  }
+
+  function card(b, c) {
+    const st = M.state(b);
+    return '<article class="card ' + st + '" style="--c:' + c.color + '">' +
+      '<div class="head"><div class="avatar">' + M.esc((b.name || "?").slice(0, 1)) + '</div><div><div class="name">' + M.esc(b.name) + '</div><div class="doing">' + M.esc(b.doing) + '</div></div></div>' +
+      '<div class="role">' + M.esc(b.role || "暂无角色描述") + '</div>' +
+      '<div class="meta"><span>最近活跃</span><span>' + M.esc(M.fmtTime(b.last_active_ms)) + '</span>' +
+      '<span>24 小时 / 1 小时</span><span>' + b.events_24h + ' / ' + b.events_1h + '</span>' +
+      '<span>定时任务</span><span>' + b.routines + '</span></div></article>';
+  }
+
+  function render() {
+    const q = query.toLowerCase();
+    let html = "", shown = 0;
+    feed.clusters.forEach(c => {
+      if (active && c.id !== active) return;
+      const bots = feed.bots.filter(b => b.cluster === c.id && (!q || b.name.toLowerCase().includes(q) || b.role.toLowerCase().includes(q)))
+        .sort((a, b) => (b.last_active_ms || 0) - (a.last_active_ms || 0));
+      if (!bots.length) return;
+      shown += bots.length;
+      html += '<h2><span class="dot" style="background:' + c.color + '"></span>' + M.esc(c.name) + ' · ' + bots.length + '</h2><div class="grid">' + bots.map(b => card(b, c)).join("") + '</div>';
+    });
+    document.getElementById("main").innerHTML = shown ? html : '<div class="empty">没有匹配的 Bot</div>';
+  }
+
+  function live(err) {
+    const el = document.getElementById("live");
+    el.classList.remove("stale", "err");
+    if (err) { el.classList.add("err"); el.textContent = feed ? "连接中断" : "加载失败"; return; }
+    if (!feed) return;
+    if (Date.now() - feed.generated_at_ms > 45 * 60_000) { el.classList.add("stale"); el.textContent = "数据较旧 · " + M.ago(feed.generated_at_ms); }
+    else el.textContent = "LIVE · 更新于 " + M.ago(feed.generated_at_ms);
+  }
+
+  async function refresh() {
+    try {
+      const f = await M.loadFeed();
+      const s = M.signature(f);
+      if (s !== sig) { feed = f; sig = s; renderChips(); render(); }
+      live(false);
+    } catch (e) {
+      if (!feed) document.getElementById("main").innerHTML = '<div class="empty">暂时无法加载数据，稍后自动重试</div>';
+      live(true);
+    }
+  }
+  document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim(); if (feed) render(); });
+  refresh();
+  setInterval(refresh, 60_000);
+  setInterval(() => live(false), 15_000);
+})();
+</script>
+</body>
+</html>
