@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T17:05:35+08:00",
-  "generated_at_ms": 1798621535212,
+  "generated_at": "2026-12-30T17:30:22+08:00",
+  "generated_at_ms": 1798623022876,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 3,
+    "active_10m": 2,
     "active_24h": 9,
-    "events_1h": 108,
-    "events_24h": 161,
+    "events_1h": 57,
+    "events_24h": 167,
     "routines": 0
   },
   "clusters": [
@@ -59,7 +59,7 @@
       "last_active_ms": 1798619261812,
       "last_active": "2026-12-30T16:27:41+08:00",
       "doing": "近期活跃",
-      "events_1h": 9,
+      "events_1h": 0,
       "events_24h": 18,
       "routines": 0,
       "activity": 18
@@ -71,7 +71,7 @@
       "cluster": "other",
       "last_active_ms": 1798621139389,
       "last_active": "2026-12-30T16:58:59+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 13,
       "events_24h": 13,
       "routines": 0,
@@ -98,7 +98,7 @@
       "last_active_ms": 1798620134498,
       "last_active": "2026-12-30T16:42:14+08:00",
       "doing": "近期活跃",
-      "events_1h": 10,
+      "events_1h": 3,
       "events_24h": 22,
       "routines": 0,
       "activity": 22
@@ -111,7 +111,7 @@
       "last_active_ms": 1798619785016,
       "last_active": "2026-12-30T16:36:25+08:00",
       "doing": "近期活跃",
-      "events_1h": 12,
+      "events_1h": 2,
       "events_24h": 23,
       "routines": 0,
       "activity": 23
@@ -124,7 +124,7 @@
       "last_active_ms": 1798619175774,
       "last_active": "2026-12-30T16:26:15+08:00",
       "doing": "近期活跃",
-      "events_1h": 5,
+      "events_1h": 0,
       "events_24h": 5,
       "routines": 0,
       "activity": 5
@@ -134,26 +134,26 @@
       "name": "Graphic Designer（UI设计）",
       "role": "Visual designer for websites, web apps, data visualizations, and presentations. Owns a 3-layer UI design…",
       "cluster": "other",
-      "last_active_ms": 1798621269332,
-      "last_active": "2026-12-30T17:01:09+08:00",
+      "last_active_ms": 1798622997509,
+      "last_active": "2026-12-30T17:29:57+08:00",
       "doing": "刚刚活跃",
-      "events_1h": 21,
-      "events_24h": 21,
+      "events_1h": 23,
+      "events_24h": 24,
       "routines": 0,
-      "activity": 21
+      "activity": 24
     },
     {
       "id": "d66b3cce",
       "name": "Blueprint（产品规划）",
       "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
       "cluster": "other",
-      "last_active_ms": 1798621117463,
-      "last_active": "2026-12-30T16:58:37+08:00",
+      "last_active_ms": 1798622935630,
+      "last_active": "2026-12-30T17:28:55+08:00",
       "doing": "刚刚活跃",
-      "events_1h": 31,
-      "events_24h": 33,
+      "events_1h": 16,
+      "events_24h": 36,
       "routines": 0,
-      "activity": 33
+      "activity": 36
     },
     {
       "id": "eb3083ea",
@@ -163,7 +163,7 @@
       "last_active_ms": 1798619169164,
       "last_active": "2026-12-30T16:26:09+08:00",
       "doing": "近期活跃",
-      "events_1h": 7,
+      "events_1h": 0,
       "events_24h": 12,
       "routines": 0,
       "activity": 12
@@ -174,22 +174,22 @@
       "id": "d558c5af",
       "name": "Graphic Designer（UI设计）",
       "what": "刚刚活跃",
-      "at_ms": 1798621269332,
-      "at": "2026-12-30T17:01:09+08:00"
-    },
-    {
-      "id": "67fb6fe8",
-      "name": "SWE（全栈）",
-      "what": "刚刚活跃",
-      "at_ms": 1798621139389,
-      "at": "2026-12-30T16:58:59+08:00"
+      "at_ms": 1798622997509,
+      "at": "2026-12-30T17:29:57+08:00"
     },
     {
       "id": "d66b3cce",
       "name": "Blueprint（产品规划）",
       "what": "刚刚活跃",
-      "at_ms": 1798621117463,
-      "at": "2026-12-30T16:58:37+08:00"
+      "at_ms": 1798622935630,
+      "at": "2026-12-30T17:28:55+08:00"
+    },
+    {
+      "id": "67fb6fe8",
+      "name": "SWE（全栈）",
+      "what": "近期活跃",
+      "at_ms": 1798621139389,
+      "at": "2026-12-30T16:58:59+08:00"
     },
     {
       "id": "a8837bbd",
