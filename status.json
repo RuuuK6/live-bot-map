@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T21:04:36+08:00",
-  "generated_at_ms": 1798635876971,
+  "generated_at": "2026-12-30T21:34:15+08:00",
+  "generated_at_ms": 1798637655162,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 1,
+    "active_10m": 0,
     "active_24h": 9,
-    "events_1h": 3,
-    "events_24h": 105,
+    "events_1h": 6,
+    "events_24h": 108,
     "routines": 0
   },
   "clusters": [
@@ -82,13 +82,13 @@
       "name": "Office View（办公室）",
       "role": "Turns all your Grok Bots into a little office building you can tap through, with floors by job, each bot's…",
       "cluster": "ops",
-      "last_active_ms": 1798619261812,
-      "last_active": "2026-12-30T16:27:41+08:00",
+      "last_active_ms": 1798635909561,
+      "last_active": "2026-12-30T21:05:09+08:00",
       "doing": "近期活跃",
-      "events_1h": 0,
-      "events_24h": 18,
+      "events_1h": 3,
+      "events_24h": 21,
       "routines": 0,
-      "activity": 18
+      "activity": 21
     },
     {
       "id": "57347017",
@@ -110,7 +110,7 @@
       "cluster": "core",
       "last_active_ms": 1798635842444,
       "last_active": "2026-12-30T21:04:02+08:00",
-      "doing": "刚刚活跃",
+      "doing": "近期活跃",
       "events_1h": 3,
       "events_24h": 17,
       "routines": 0,
@@ -171,9 +171,16 @@
   ],
   "ticker": [
     {
+      "id": "3af5aa06",
+      "name": "Office View（办公室）",
+      "what": "近期活跃",
+      "at_ms": 1798635909561,
+      "at": "2026-12-30T21:05:09+08:00"
+    },
+    {
       "id": "8d9db726",
       "name": "小管家",
-      "what": "刚刚活跃",
+      "what": "近期活跃",
       "at_ms": 1798635842444,
       "at": "2026-12-30T21:04:02+08:00"
     },
@@ -218,13 +225,6 @@
       "what": "近期活跃",
       "at_ms": 1798620134498,
       "at": "2026-12-30T16:42:14+08:00"
-    },
-    {
-      "id": "3af5aa06",
-      "name": "Office View（办公室）",
-      "what": "近期活跃",
-      "at_ms": 1798619261812,
-      "at": "2026-12-30T16:27:41+08:00"
     },
     {
       "id": "cf27ce81",
