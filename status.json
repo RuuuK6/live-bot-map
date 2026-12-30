@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T16:21:19+08:00",
-  "generated_at_ms": 1798618879718,
+  "generated_at": "2026-12-30T16:38:52+08:00",
+  "generated_at_ms": 1798619932805,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 6,
-    "active_24h": 8,
-    "events_1h": 72,
-    "events_24h": 83,
+    "active_10m": 3,
+    "active_24h": 9,
+    "events_1h": 99,
+    "events_24h": 120,
     "routines": 0
   },
   "clusters": [
@@ -23,7 +23,7 @@
       "id": "projects",
       "name": "产品与学习项目",
       "color": "#a78bfa",
-      "count": 1
+      "count": 0
     },
     {
       "id": "tools",
@@ -47,30 +47,30 @@
       "id": "other",
       "name": "其他 / 未分类",
       "color": "#94a3b8",
-      "count": 3
+      "count": 4
     }
   ],
   "bots": [
     {
       "id": "3af5aa06",
-      "name": "Office View",
+      "name": "Office View（办公室）",
       "role": "Turns all your Grok Bots into a little office building you can tap through, with floors by job, each bot's…",
       "cluster": "ops",
-      "last_active_ms": 1798618833540,
-      "last_active": "2026-12-30T16:20:33+08:00",
-      "doing": "刚刚活跃",
-      "events_1h": 12,
-      "events_24h": 14,
+      "last_active_ms": 1798619261812,
+      "last_active": "2026-12-30T16:27:41+08:00",
+      "doing": "近期活跃",
+      "events_1h": 9,
+      "events_24h": 18,
       "routines": 0,
-      "activity": 14
+      "activity": 18
     },
     {
-      "id": "87ee66bd",
-      "name": "英语学习 · 全栈开发",
-      "role": "暂无角色描述",
+      "id": "67fb6fe8",
+      "name": "SWE（全栈）",
+      "role": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
       "cluster": "other",
-      "last_active_ms": 1798618426458,
-      "last_active": "2026-12-30T16:13:46+08:00",
+      "last_active_ms": 1798619843686,
+      "last_active": "2026-12-30T16:37:23+08:00",
       "doing": "刚刚活跃",
       "events_1h": 2,
       "events_24h": 2,
@@ -85,139 +85,146 @@
       "last_active_ms": 1798616475539,
       "last_active": "2026-12-30T15:41:15+08:00",
       "doing": "近期活跃",
-      "events_1h": 5,
+      "events_1h": 2,
       "events_24h": 14,
       "routines": 0,
       "activity": 14
-    },
-    {
-      "id": "9737a431",
-      "name": "英语学习 · UI 设计师",
-      "role": "暂无角色描述",
-      "cluster": "other",
-      "last_active_ms": 1798618416781,
-      "last_active": "2026-12-30T16:13:36+08:00",
-      "doing": "刚刚活跃",
-      "events_1h": 2,
-      "events_24h": 2,
-      "routines": 0,
-      "activity": 2
     },
     {
       "id": "a8837bbd",
-      "name": "Live Bot Map",
+      "name": "Live Bot Map（bot地图）",
       "role": "Builds and keeps running a live, animated map of every bot you run, grouped by role, with an activity…",
       "cluster": "ops",
-      "last_active_ms": 1798618870853,
-      "last_active": "2026-12-30T16:21:10+08:00",
-      "doing": "处理中",
-      "events_1h": 17,
-      "events_24h": 17,
+      "last_active_ms": 1798618920264,
+      "last_active": "2026-12-30T16:22:00+08:00",
+      "doing": "近期活跃",
+      "events_1h": 19,
+      "events_24h": 19,
       "routines": 0,
-      "activity": 17
+      "activity": 19
     },
     {
       "id": "b286930f",
-      "name": "Marketplace Bot",
+      "name": "Marketplace Bot（招人）",
       "role": "Checks the Grok Bot marketplace, the community directory, and X every weekday for new bots, and tells you…",
       "cluster": "discovery",
-      "last_active_ms": 1798618672392,
-      "last_active": "2026-12-30T16:17:52+08:00",
+      "last_active_ms": 1798619785016,
+      "last_active": "2026-12-30T16:36:25+08:00",
       "doing": "刚刚活跃",
-      "events_1h": 14,
-      "events_24h": 14,
+      "events_1h": 23,
+      "events_24h": 23,
       "routines": 0,
-      "activity": 14
+      "activity": 23
     },
     {
-      "id": "caf44c68",
-      "name": "英语学习系统负责人",
-      "role": "负责从零到一规划和落地「英语单词与口语学习系统」的项目负责人。统筹产品设计、学习方法设计（间隔重复背词、语境例句、场景化口语对练、发音与表达反馈）、技术方案选型、开发推进和迭代验收。会先帮用户对齐目标定位、核心功能和…",
-      "cluster": "projects",
-      "last_active_ms": null,
-      "last_active": null,
-      "doing": "暂无活动",
-      "events_1h": 0,
-      "events_24h": 0,
-      "routines": 0,
-      "activity": 0
-    },
-    {
-      "id": "d66b3cce",
-      "name": "Blueprint",
-      "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
+      "id": "cf27ce81",
+      "name": "Chief of Staff（巡查）",
+      "role": "One point of contact for everyone running several Grok Bots. It sets priorities, routes each request to the…",
       "cluster": "other",
-      "last_active_ms": 1798618861661,
-      "last_active": "2026-12-30T16:21:01+08:00",
-      "doing": "刚刚活跃",
-      "events_1h": 15,
-      "events_24h": 15,
-      "routines": 0,
-      "activity": 15
-    },
-    {
-      "id": "eb3083ea",
-      "name": "Promptnator · Prompt Engineer",
-      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
-      "cluster": "tools",
-      "last_active_ms": 1798617704554,
-      "last_active": "2026-12-30T16:01:44+08:00",
+      "last_active_ms": 1798619175774,
+      "last_active": "2026-12-30T16:26:15+08:00",
       "doing": "近期活跃",
       "events_1h": 5,
       "events_24h": 5,
       "routines": 0,
       "activity": 5
+    },
+    {
+      "id": "d558c5af",
+      "name": "Graphic Designer（UI设计）",
+      "role": "Visual designer for websites, web apps, data visualizations, and presentations. Owns a 3-layer UI design…",
+      "cluster": "other",
+      "last_active_ms": 1798619588878,
+      "last_active": "2026-12-30T16:33:08+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 7,
+      "events_24h": 7,
+      "routines": 0,
+      "activity": 7
+    },
+    {
+      "id": "d66b3cce",
+      "name": "Blueprint（产品规划）",
+      "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
+      "cluster": "other",
+      "last_active_ms": 1798619287208,
+      "last_active": "2026-12-30T16:28:07+08:00",
+      "doing": "近期活跃",
+      "events_1h": 20,
+      "events_24h": 20,
+      "routines": 0,
+      "activity": 20
+    },
+    {
+      "id": "eb3083ea",
+      "name": "Promptnator · Prompt Engineer（提示词）",
+      "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
+      "cluster": "tools",
+      "last_active_ms": 1798619169164,
+      "last_active": "2026-12-30T16:26:09+08:00",
+      "doing": "近期活跃",
+      "events_1h": 12,
+      "events_24h": 12,
+      "routines": 0,
+      "activity": 12
     }
   ],
   "ticker": [
     {
-      "id": "a8837bbd",
-      "name": "Live Bot Map",
+      "id": "67fb6fe8",
+      "name": "SWE（全栈）",
       "what": "刚刚活跃",
-      "at_ms": 1798618870853,
-      "at": "2026-12-30T16:21:10+08:00"
-    },
-    {
-      "id": "d66b3cce",
-      "name": "Blueprint",
-      "what": "刚刚活跃",
-      "at_ms": 1798618861661,
-      "at": "2026-12-30T16:21:01+08:00"
-    },
-    {
-      "id": "3af5aa06",
-      "name": "Office View",
-      "what": "刚刚活跃",
-      "at_ms": 1798618833540,
-      "at": "2026-12-30T16:20:33+08:00"
+      "at_ms": 1798619843686,
+      "at": "2026-12-30T16:37:23+08:00"
     },
     {
       "id": "b286930f",
-      "name": "Marketplace Bot",
+      "name": "Marketplace Bot（招人）",
       "what": "刚刚活跃",
-      "at_ms": 1798618672392,
-      "at": "2026-12-30T16:17:52+08:00"
+      "at_ms": 1798619785016,
+      "at": "2026-12-30T16:36:25+08:00"
     },
     {
-      "id": "87ee66bd",
-      "name": "英语学习 · 全栈开发",
+      "id": "d558c5af",
+      "name": "Graphic Designer（UI设计）",
       "what": "刚刚活跃",
-      "at_ms": 1798618426458,
-      "at": "2026-12-30T16:13:46+08:00"
+      "at_ms": 1798619588878,
+      "at": "2026-12-30T16:33:08+08:00"
     },
     {
-      "id": "9737a431",
-      "name": "英语学习 · UI 设计师",
-      "what": "刚刚活跃",
-      "at_ms": 1798618416781,
-      "at": "2026-12-30T16:13:36+08:00"
+      "id": "d66b3cce",
+      "name": "Blueprint（产品规划）",
+      "what": "近期活跃",
+      "at_ms": 1798619287208,
+      "at": "2026-12-30T16:28:07+08:00"
+    },
+    {
+      "id": "3af5aa06",
+      "name": "Office View（办公室）",
+      "what": "近期活跃",
+      "at_ms": 1798619261812,
+      "at": "2026-12-30T16:27:41+08:00"
+    },
+    {
+      "id": "cf27ce81",
+      "name": "Chief of Staff（巡查）",
+      "what": "近期活跃",
+      "at_ms": 1798619175774,
+      "at": "2026-12-30T16:26:15+08:00"
     },
     {
       "id": "eb3083ea",
-      "name": "Promptnator · Prompt Engineer",
+      "name": "Promptnator · Prompt Engineer（提示词）",
       "what": "近期活跃",
-      "at_ms": 1798617704554,
-      "at": "2026-12-30T16:01:44+08:00"
+      "at_ms": 1798619169164,
+      "at": "2026-12-30T16:26:09+08:00"
+    },
+    {
+      "id": "a8837bbd",
+      "name": "Live Bot Map（bot地图）",
+      "what": "近期活跃",
+      "at_ms": 1798618920264,
+      "at": "2026-12-30T16:22:00+08:00"
     },
     {
       "id": "8d9db726",
