@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T20:30:20+08:00",
-  "generated_at_ms": 1798720220308,
+  "generated_at": "2026-12-31T21:09:02+08:00",
+  "generated_at_ms": 1798722542582,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
     "active_10m": 0,
-    "active_24h": 2,
+    "active_24h": 0,
     "events_1h": 0,
-    "events_24h": 6,
+    "events_24h": 0,
     "routines": 0
   },
   "clusters": [
@@ -84,11 +84,11 @@
       "cluster": "ops",
       "last_active_ms": 1798635909561,
       "last_active": "2026-12-30T21:05:09+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 3,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 3
+      "activity": 0
     },
     {
       "id": "57347017",
@@ -110,11 +110,11 @@
       "cluster": "core",
       "last_active_ms": 1798635842444,
       "last_active": "2026-12-30T21:04:02+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 3,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 3
+      "activity": 0
     },
     {
       "id": "a8837bbd",
@@ -173,14 +173,14 @@
     {
       "id": "3af5aa06",
       "name": "Office View（办公室）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798635909561,
       "at": "2026-12-30T21:05:09+08:00"
     },
     {
       "id": "8d9db726",
       "name": "小管家",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798635842444,
       "at": "2026-12-30T21:04:02+08:00"
     },
