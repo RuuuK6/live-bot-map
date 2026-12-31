@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T16:39:04+08:00",
-  "generated_at_ms": 1798706344717,
+  "generated_at": "2026-12-31T17:08:06+08:00",
+  "generated_at_ms": 1798708086910,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
     "active_10m": 0,
-    "active_24h": 8,
+    "active_24h": 7,
     "events_1h": 0,
-    "events_24h": 29,
+    "events_24h": 26,
     "routines": 0
   },
   "clusters": [
@@ -123,11 +123,11 @@
       "cluster": "ops",
       "last_active_ms": 1798620134498,
       "last_active": "2026-12-30T16:42:14+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 3,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 3
+      "activity": 0
     },
     {
       "id": "b1eb1189",
@@ -222,7 +222,7 @@
     {
       "id": "a8837bbd",
       "name": "Live Bot Map（bot地图）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798620134498,
       "at": "2026-12-30T16:42:14+08:00"
     },
