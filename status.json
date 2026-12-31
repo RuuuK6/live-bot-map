@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T16:08:03+08:00",
-  "generated_at_ms": 1798704483810,
+  "generated_at": "2026-12-31T16:39:04+08:00",
+  "generated_at_ms": 1798706344717,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
     "active_10m": 0,
-    "active_24h": 9,
+    "active_24h": 8,
     "events_1h": 0,
-    "events_24h": 61,
+    "events_24h": 29,
     "routines": 0
   },
   "clusters": [
@@ -86,9 +86,9 @@
       "last_active": "2026-12-30T21:05:09+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 12,
+      "events_24h": 3,
       "routines": 0,
-      "activity": 12
+      "activity": 3
     },
     {
       "id": "57347017",
@@ -125,9 +125,9 @@
       "last_active": "2026-12-30T16:42:14+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 9,
+      "events_24h": 3,
       "routines": 0,
-      "activity": 9
+      "activity": 3
     },
     {
       "id": "b1eb1189",
@@ -151,9 +151,9 @@
       "last_active": "2026-12-30T17:57:30+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 15,
+      "events_24h": 3,
       "routines": 0,
-      "activity": 15
+      "activity": 3
     },
     {
       "id": "cf27ce81",
@@ -162,11 +162,11 @@
       "cluster": "other",
       "last_active_ms": 1798619175774,
       "last_active": "2026-12-30T16:26:15+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 5,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 5
+      "activity": 0
     }
   ],
   "ticker": [
@@ -229,7 +229,7 @@
     {
       "id": "cf27ce81",
       "name": "Chief of Staff（巡查）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798619175774,
       "at": "2026-12-30T16:26:15+08:00"
     }
