@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T17:34:28+08:00",
-  "generated_at_ms": 1798709668865,
+  "generated_at": "2026-12-31T18:02:46+08:00",
+  "generated_at_ms": 1798711366120,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
     "active_10m": 0,
-    "active_24h": 7,
+    "active_24h": 4,
     "events_1h": 0,
-    "events_24h": 26,
+    "events_24h": 15,
     "routines": 0
   },
   "clusters": [
@@ -73,9 +73,9 @@
       "last_active": "2026-12-30T18:06:37+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 10,
+      "events_24h": 6,
       "routines": 0,
-      "activity": 10
+      "activity": 6
     },
     {
       "id": "3af5aa06",
@@ -97,11 +97,11 @@
       "cluster": "other",
       "last_active_ms": 1798624867698,
       "last_active": "2026-12-30T18:01:07+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 2,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 2
+      "activity": 0
     },
     {
       "id": "8d9db726",
@@ -136,11 +136,11 @@
       "cluster": "other",
       "last_active_ms": 1798624852761,
       "last_active": "2026-12-30T18:00:52+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 2,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 2
+      "activity": 0
     },
     {
       "id": "b286930f",
@@ -149,11 +149,11 @@
       "cluster": "discovery",
       "last_active_ms": 1798624650210,
       "last_active": "2026-12-30T17:57:30+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 3,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 3
+      "activity": 0
     },
     {
       "id": "cf27ce81",
@@ -201,21 +201,21 @@
     {
       "id": "57347017",
       "name": "Blueprint（产品规划）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798624867698,
       "at": "2026-12-30T18:01:07+08:00"
     },
     {
       "id": "b1eb1189",
       "name": "SWE（全栈）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798624852761,
       "at": "2026-12-30T18:00:52+08:00"
     },
     {
       "id": "b286930f",
       "name": "Marketplace Bot（招人）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798624650210,
       "at": "2026-12-30T17:57:30+08:00"
     },
