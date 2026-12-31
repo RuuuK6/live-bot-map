@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T15:09:02+08:00",
-  "generated_at_ms": 1798700942811,
+  "generated_at": "2026-12-31T15:35:36+08:00",
+  "generated_at_ms": 1798702536854,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
@@ -9,7 +9,7 @@
     "active_10m": 0,
     "active_24h": 9,
     "events_1h": 0,
-    "events_24h": 108,
+    "events_24h": 87,
     "routines": 0
   },
   "clusters": [
@@ -86,9 +86,9 @@
       "last_active": "2026-12-30T21:05:09+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 21,
+      "events_24h": 12,
       "routines": 0,
-      "activity": 21
+      "activity": 12
     },
     {
       "id": "57347017",
@@ -112,9 +112,9 @@
       "last_active": "2026-12-30T21:04:02+08:00",
       "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 17,
+      "events_24h": 5,
       "routines": 0,
-      "activity": 17
+      "activity": 5
     },
     {
       "id": "a8837bbd",
