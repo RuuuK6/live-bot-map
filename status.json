@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T18:02:46+08:00",
-  "generated_at_ms": 1798711366120,
+  "generated_at": "2026-12-31T18:38:37+08:00",
+  "generated_at_ms": 1798713517127,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
     "active_10m": 0,
-    "active_24h": 4,
+    "active_24h": 3,
     "events_1h": 0,
-    "events_24h": 15,
+    "events_24h": 9,
     "routines": 0
   },
   "clusters": [
@@ -71,11 +71,11 @@
       "cluster": "other",
       "last_active_ms": 1798625197204,
       "last_active": "2026-12-30T18:06:37+08:00",
-      "doing": "近期活跃",
+      "doing": "空闲",
       "events_1h": 0,
-      "events_24h": 6,
+      "events_24h": 0,
       "routines": 0,
-      "activity": 6
+      "activity": 0
     },
     {
       "id": "3af5aa06",
@@ -194,7 +194,7 @@
     {
       "id": "22a01fd3",
       "name": "Graphic Designer（UI）",
-      "what": "近期活跃",
+      "what": "有新动态",
       "at_ms": 1798625197204,
       "at": "2026-12-30T18:06:37+08:00"
     },
