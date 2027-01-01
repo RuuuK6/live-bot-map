@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T12:37:54+08:00",
-  "generated_at_ms": 1798778274166,
+  "generated_at": "2027-01-01T13:01:43+08:00",
+  "generated_at_ms": 1798779703763,
   "timezone": "Asia/Shanghai",
   "timezone_abbr": "UTC+8",
   "stats": {
     "bots": 9,
-    "active_10m": 0,
-    "active_24h": 0,
-    "events_1h": 0,
-    "events_24h": 0,
+    "active_10m": 1,
+    "active_24h": 4,
+    "events_1h": 15,
+    "events_24h": 18,
     "routines": 0
   },
   "clusters": [
@@ -56,13 +56,13 @@
       "name": "Promptnator · Prompt Engineer",
       "role": "Turns messy rants, voice dumps, and half-formed ideas into one paste-ready prompt for ChatGPT, Claude…",
       "cluster": "other",
-      "last_active_ms": 1798629130417,
-      "last_active": "2026-12-30T19:12:10+08:00",
-      "doing": "空闲",
-      "events_1h": 0,
-      "events_24h": 0,
+      "last_active_ms": 1798778870780,
+      "last_active": "2027-01-01T12:47:50+08:00",
+      "doing": "近期活跃",
+      "events_1h": 8,
+      "events_24h": 8,
       "routines": 0,
-      "activity": 0
+      "activity": 8
     },
     {
       "id": "22a01fd3",
@@ -95,26 +95,26 @@
       "name": "Blueprint（产品规划）",
       "role": "A senior product manager in a bot. It turns rough ideas and changes into a whole-product screen map and…",
       "cluster": "other",
-      "last_active_ms": 1798624867698,
-      "last_active": "2026-12-30T18:01:07+08:00",
-      "doing": "空闲",
-      "events_1h": 0,
-      "events_24h": 0,
+      "last_active_ms": 1798779547755,
+      "last_active": "2027-01-01T12:59:07+08:00",
+      "doing": "刚刚活跃",
+      "events_1h": 7,
+      "events_24h": 7,
       "routines": 0,
-      "activity": 0
+      "activity": 7
     },
     {
       "id": "8d9db726",
       "name": "小管家",
       "role": "用户的主 bot 和全能私人助手，帮忙处理邮件、日程、资料调研、写作、代码和生活事务。",
       "cluster": "core",
-      "last_active_ms": 1798635842444,
-      "last_active": "2026-12-30T21:04:02+08:00",
-      "doing": "空闲",
+      "last_active_ms": 1798695160079,
+      "last_active": "2026-12-31T13:32:40+08:00",
+      "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 0,
+      "events_24h": 2,
       "routines": 0,
-      "activity": 0
+      "activity": 2
     },
     {
       "id": "a8837bbd",
@@ -160,16 +160,44 @@
       "name": "Chief of Staff（巡查）",
       "role": "One point of contact for everyone running several Grok Bots. It sets priorities, routes each request to the…",
       "cluster": "other",
-      "last_active_ms": 1798619175774,
-      "last_active": "2026-12-30T16:26:15+08:00",
-      "doing": "空闲",
+      "last_active_ms": 1798756255296,
+      "last_active": "2027-01-01T06:30:55+08:00",
+      "doing": "近期活跃",
       "events_1h": 0,
-      "events_24h": 0,
+      "events_24h": 1,
       "routines": 0,
-      "activity": 0
+      "activity": 1
     }
   ],
   "ticker": [
+    {
+      "id": "57347017",
+      "name": "Blueprint（产品规划）",
+      "what": "刚刚活跃",
+      "at_ms": 1798779547755,
+      "at": "2027-01-01T12:59:07+08:00"
+    },
+    {
+      "id": "028429d9",
+      "name": "Promptnator · Prompt Engineer",
+      "what": "近期活跃",
+      "at_ms": 1798778870780,
+      "at": "2027-01-01T12:47:50+08:00"
+    },
+    {
+      "id": "cf27ce81",
+      "name": "Chief of Staff（巡查）",
+      "what": "近期活跃",
+      "at_ms": 1798756255296,
+      "at": "2027-01-01T06:30:55+08:00"
+    },
+    {
+      "id": "8d9db726",
+      "name": "小管家",
+      "what": "近期活跃",
+      "at_ms": 1798695160079,
+      "at": "2026-12-31T13:32:40+08:00"
+    },
     {
       "id": "3af5aa06",
       "name": "Office View（办公室）",
@@ -178,32 +206,11 @@
       "at": "2026-12-30T21:05:09+08:00"
     },
     {
-      "id": "8d9db726",
-      "name": "小管家",
-      "what": "有新动态",
-      "at_ms": 1798635842444,
-      "at": "2026-12-30T21:04:02+08:00"
-    },
-    {
-      "id": "028429d9",
-      "name": "Promptnator · Prompt Engineer",
-      "what": "有新动态",
-      "at_ms": 1798629130417,
-      "at": "2026-12-30T19:12:10+08:00"
-    },
-    {
       "id": "22a01fd3",
       "name": "Graphic Designer（UI）",
       "what": "有新动态",
       "at_ms": 1798625197204,
       "at": "2026-12-30T18:06:37+08:00"
-    },
-    {
-      "id": "57347017",
-      "name": "Blueprint（产品规划）",
-      "what": "有新动态",
-      "at_ms": 1798624867698,
-      "at": "2026-12-30T18:01:07+08:00"
     },
     {
       "id": "b1eb1189",
@@ -225,13 +232,6 @@
       "what": "有新动态",
       "at_ms": 1798620134498,
       "at": "2026-12-30T16:42:14+08:00"
-    },
-    {
-      "id": "cf27ce81",
-      "name": "Chief of Staff（巡查）",
-      "what": "有新动态",
-      "at_ms": 1798619175774,
-      "at": "2026-12-30T16:26:15+08:00"
     }
   ],
   "projects": []
